@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primeira Parte do Código</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    h1, h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    p {
+      color: #e5e7eb;
+      line-height: 1.6;
+      font-size: 1.08rem;
+      margin-bottom: 22px;
+    }
+
+    input {
+      width: 100%;
+      max-width: 320px;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      margin-top: 8px;
+    }
+
+    .btn {
+      margin-top: 18px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 999px;
+      background: #22c55e;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #16a34a;
+      transform: translateY(-1px);
+    }
+
+    .erro {
+      color: #fca5a5;
+      margin-top: 12px;
+      min-height: 22px;
+    }
+
+    .codigo-box {
+      display: none;
+      margin-top: 26px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: left;
+      overflow-x: auto;
+    }
+
+    .codigo-box pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #bfdbfe;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      font-family: Consolas, Monaco, monospace;
+    }
+
+    #siteBox,
+    #continuarBox {
+      display: none;
+    }
+
+    #continuarBox {
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="loginBox">
+    <h2>Acesso "protegido"</h2>
+    <p>Digite a senha para acessar o conteúdo. (Você sabe a data)</p>
+    <input type="password" id="senha" placeholder="Digite a senha" />
+    <br />
+    <button class="btn" onclick="verificarSenha()">Entrar</button>
+    <div id="erro" class="erro"></div>
+  </div>
+
+  <div class="card" id="siteBox">
+    <h1>Primeira Parte do Código</h1>
+    <p>
+      A curiosidade te trouxe até aqui né KKKK
+Estive ocupado projetando algumas coisas nesses últimos tempos, e tenho feito alguns projetos e aqui é
+um deles. 
+Adoraria que você participasse da brincadeira...
+
+Abaixo possui um código, esse é 1 de 2 códigos que você vai precisar
+para revelar uma mensagem. Ao revelar a primeira você vai ter um botão para ir para o próximo código.
+    </p>
+
+    <button class="btn" onclick="mostrarCodigo1()">Obter código</button>
+
+    <div id="codigo1Box" class="codigo-box">
+      <pre>Hvwduhl qr pfgrqdogv gld 55236 dv 56=83 h hvshuduhl sru yrfh</pre>
+    </div>
+
+    <div id="continuarBox">
+      <a class="btn" href="site2.html">Continuar</a>
+    </div>
+  </div>
+
+  <script>
+    function verificarSenha() {
+      const senha = document.getElementById("senha").value;
+      const erro = document.getElementById("erro");
+
+      if (senha === "100922") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("siteBox").style.display = "block";
+        erro.textContent = "";
+      } else {
+        erro.textContent = "Senha incorreta.";
+      }
+    }
+
+    function mostrarCodigo1() {
+      document.getElementById("codigo1Box").style.display = "block";
+      document.getElementById("continuarBox").style.display = "block";
+    }
+  </script>
+</body>
+</html>
